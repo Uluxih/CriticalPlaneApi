@@ -56,7 +56,7 @@ def mohr_coulomb_step_nonlinear(eps_tr, gam_tr, sig_old, tau_old, kappa_old,
 kn = 1000.0
 ks = 800.0
 c0 = 2.0  # начальное сцепление, МПа
-phi = np.radians(30.0)
+phi = np.radians(00.0)
 psi = np.radians(0.0)  # дилатансия отключена
 
 # ------------------------------------------------------------
@@ -108,7 +108,7 @@ def ideal_hardening(kappa):
 
 # 4b. Экспоненциальное упрочнение: c(kappa) = c0 + (cmax - c0)*(1 - exp(-alpha * kappa))
 cmax = 3.0  # предельное сцепление, МПа
-alpha = 250.0  # скорость насыщения
+alpha = 100.0  # скорость насыщения
 
 
 def hardening_hard(kappa):
@@ -148,7 +148,7 @@ plt.tight_layout()
 plt.show()
 
 # Дополнительно: график эволюции сцепления в зависимости от накопленной пластики
-kappa_vals = np.linspace(0, 0.02, 200)
+kappa_vals = np.linspace(0, 0.04, 200)
 c_ideal = [ideal_hardening(k) for k in kappa_vals]
 c_hard = [hardening_hard(k) for k in kappa_vals]
 c_soft = [hardening_soft(k) for k in kappa_vals]
